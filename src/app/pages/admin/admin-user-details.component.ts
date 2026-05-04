@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { LayoutComponent } from '../../components/layout.component';
 import { environment } from '../../../environments/environment';
 
 type RoleType = 'ADMIN' | 'AVOCAT' | 'ASSISTANTE_BUREAU' | 'ASSISTANTE_TRIBUNAL';
@@ -25,13 +24,11 @@ type UserDto = {
 
 @Component({
   standalone: true,
-  imports: [CommonModule, LayoutComponent, RouterLink],
+  imports: [CommonModule, RouterLink],
   selector: 'app-admin-user-details',
   template: `
-  <app-layout>
     <div class="max-w-5xl mx-auto space-y-4 pb-24">
 
-      <!-- Header (badge consultation supprimé en haut) -->
       <div class="flex flex-col gap-2">
         <div class="flex items-center gap-2">
           <span class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-indigo-50 border border-indigo-100">
@@ -46,16 +43,13 @@ type UserDto = {
         </p>
       </div>
 
-      <!-- Error -->
       <div *ngIf="error"
            class="rounded-2xl border border-rose-200 bg-rose-50 text-rose-700 px-4 py-3 text-sm">
         <i class="bi bi-exclamation-triangle-fill mr-2"></i>{{ error }}
       </div>
 
-      <!-- Main -->
       <div *ngIf="u" class="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden">
 
-        <!-- Top profile strip -->
         <div class="p-6 flex flex-col md:flex-row md:items-center gap-5">
           <div class="relative">
             <div class="w-24 h-24 rounded-3xl border bg-slate-50 overflow-hidden flex items-center justify-center">
@@ -109,7 +103,6 @@ type UserDto = {
           </div>
         </div>
 
-        <!-- Info grid -->
         <div class="border-t bg-slate-50/60 p-6">
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
 
@@ -165,27 +158,21 @@ type UserDto = {
 
           </div>
         </div>
-
       </div>
 
-      <!-- Bottom sticky actions (Consultation en bas + Retour) -->
       <div class="fixed bottom-0 z-40 right-0 left-0 md:left-64">
         <div class="max-w-5xl mx-auto px-4 pb-4">
           <div class="rounded-2xl border bg-white/95 backdrop-blur shadow-sm px-4 py-3 flex items-center justify-between">
-
-            <!-- Bouton retour -->
             <a routerLink="/admin/users"
                class="inline-flex items-center gap-2 rounded-2xl bg-slate-900 text-white px-4 py-2 text-sm font-bold hover:bg-black transition">
               <i class="bi bi-arrow-left"></i>
               Retour
             </a>
-
           </div>
         </div>
       </div>
 
     </div>
-  </app-layout>
   `
 })
 export class AdminUserDetailsComponent implements OnInit {
@@ -195,12 +182,12 @@ export class AdminUserDetailsComponent implements OnInit {
 
   constructor(private http: HttpClient, private route: ActivatedRoute) {}
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.id = Number(this.route.snapshot.paramMap.get('id'));
     this.load();
   }
 
-  load() {
+  load(): void {
     this.error = '';
     this.http.get<UserDto>(`${environment.apiUrl}/admin/users/${this.id}`).subscribe({
       next: (dto) => {
@@ -224,7 +211,7 @@ export class AdminUserDetailsComponent implements OnInit {
     return v;
   }
 
-  roleBadgeClass(role: string) {
+  roleBadgeClass(role: string): string {
     switch (role) {
       case 'ADMIN': return 'bg-indigo-50 border-indigo-200 text-indigo-700';
       case 'AVOCAT': return 'bg-amber-50 border-amber-200 text-amber-700';
@@ -234,7 +221,7 @@ export class AdminUserDetailsComponent implements OnInit {
     }
   }
 
-  roleIcon(role: string) {
+  roleIcon(role: string): string {
     switch (role) {
       case 'ADMIN': return 'bi-shield-fill';
       case 'AVOCAT': return 'bi-briefcase-fill';

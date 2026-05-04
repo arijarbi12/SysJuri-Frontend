@@ -4,7 +4,6 @@ import { FormsModule } from '@angular/forms';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Router, RouterLink } from '@angular/router';
 
-import { LayoutComponent } from '../../components/layout.component';
 import { environment } from '../../../environments/environment';
 
 type RoleType = 'ADMIN' | 'AVOCAT' | 'ASSISTANTE_BUREAU' | 'ASSISTANTE_TRIBUNAL';
@@ -37,13 +36,12 @@ type Page<T> = {
 
 @Component({
   standalone: true,
-  imports: [CommonModule, FormsModule, LayoutComponent, RouterLink],
   selector: 'app-admin-users',
+  imports: [CommonModule, FormsModule, RouterLink],
   template: `
-  <app-layout>
     <div class="space-y-4">
 
-      <!-- Header -->
+      <!-- Header page -->
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
           <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight text-slate-900">
@@ -58,15 +56,16 @@ type Page<T> = {
           </div>
         </div>
 
-        <a routerLink="/admin/users/new"
-           class="inline-flex items-center justify-center gap-2 rounded-2xl bg-blue-600 px-4 py-2
-                  text-white text-sm font-bold hover:bg-blue-700 transition shadow-sm">
+        <a
+          routerLink="/admin/users/new"
+          class="inline-flex items-center justify-center gap-2 rounded-2xl bg-blue-600 px-4 py-2 text-white text-sm font-bold hover:bg-blue-700 transition shadow-sm"
+        >
           <i class="bi bi-person-plus-fill"></i>
           Nouveau
         </a>
       </div>
 
-      <!-- Filters (NON sticky, ne se colle pas dans la barre noire) -->
+      <!-- Filters -->
       <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-2 relative">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center">
 
@@ -113,24 +112,21 @@ type Page<T> = {
               <option [ngValue]="false">Inactifs</option>
             </select>
           </div>
-
         </div>
       </div>
 
       <!-- Error -->
-      <div *ngIf="error"
-           class="rounded-xl border border-red-200 bg-red-50 text-red-700 px-3 py-2 text-xs">
+      <div
+        *ngIf="error"
+        class="rounded-xl border border-red-200 bg-red-50 text-red-700 px-3 py-2 text-xs"
+      >
         <i class="bi bi-exclamation-triangle-fill mr-2"></i>{{ error }}
       </div>
 
       <!-- Table -->
       <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
-
-        <!-- Scroll horizontal فقط للجدول -->
         <div class="table-x-scroll overflow-x-auto w-full">
           <table class="w-full text-[11px] md:text-[12px] min-w-[1400px]">
-
-            <!-- ✅ thead plus sticky pour table seulement (OK) -->
             <thead class="bg-slate-900 text-white sticky top-0 z-10">
               <tr>
                 <th class="px-3 py-2 text-left w-[80px]">Photo</th>
@@ -154,18 +150,26 @@ type Page<T> = {
                 <!-- Photo -->
                 <td class="px-3 py-2">
                   <div class="w-9 h-9 rounded-full border border-slate-200 bg-slate-50 overflow-hidden flex items-center justify-center">
-                    <img *ngIf="hasPhoto(u)" [src]="resolvePhoto(u)" class="w-full h-full object-cover" alt="avatar">
+                    <img
+                      *ngIf="hasPhoto(u)"
+                      [src]="resolvePhoto(u)"
+                      class="w-full h-full object-cover"
+                      alt="avatar"
+                    />
                     <i *ngIf="!hasPhoto(u)" class="bi bi-person-fill text-slate-400 text-base"></i>
                   </div>
                 </td>
 
-                <!-- Nom (✅ ID supprimé ici) -->
+                <!-- Nom -->
                 <td class="px-3 py-2">
                   <div class="font-extrabold text-slate-900 truncate max-w-[160px]">{{ u.nom || '—' }}</div>
                   <div class="mt-1">
-                    <span class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 border text-[10px] whitespace-nowrap"
-                          [ngClass]="u.banned ? 'bg-rose-50 border-rose-200 text-rose-700'
-                                             : 'bg-emerald-50 border-emerald-200 text-emerald-700'">
+                    <span
+                      class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 border text-[10px] whitespace-nowrap"
+                      [ngClass]="u.banned
+                        ? 'bg-rose-50 border-rose-200 text-rose-700'
+                        : 'bg-emerald-50 border-emerald-200 text-emerald-700'"
+                    >
                       <i class="bi" [ngClass]="u.banned ? 'bi-lock-fill' : 'bi-unlock-fill'"></i>
                       {{ u.banned ? 'Banni' : 'Non banni' }}
                     </span>
@@ -175,8 +179,10 @@ type Page<T> = {
                 <!-- Prénom -->
                 <td class="px-3 py-2">
                   <div class="font-extrabold text-slate-900 truncate max-w-[160px]">{{ u.prenom || '—' }}</div>
-                  <div class="mt-1" *ngIf="hasRole(u,'ADMIN')">
-                    <span class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 border bg-indigo-50 border-indigo-200 text-indigo-700 text-[10px] font-extrabold whitespace-nowrap">
+                  <div class="mt-1" *ngIf="hasRole(u, 'ADMIN')">
+                    <span
+                      class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 border bg-indigo-50 border-indigo-200 text-indigo-700 text-[10px] font-extrabold whitespace-nowrap"
+                    >
                       <i class="bi bi-shield-fill"></i> ADMIN
                     </span>
                   </div>
@@ -192,10 +198,12 @@ type Page<T> = {
 
                 <!-- Sexe -->
                 <td class="px-3 py-2">
-                  <span class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold border whitespace-nowrap"
-                        [ngClass]="sexBadge(u.sexe)">
+                  <span
+                    class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold border whitespace-nowrap"
+                    [ngClass]="sexBadge(u.sexe)"
+                  >
                     <i class="bi bi-gender-ambiguous"></i>
-                    {{ (u.sexe || '—') }}
+                    {{ u.sexe || '—' }}
                   </span>
                 </td>
 
@@ -207,7 +215,7 @@ type Page<T> = {
                   </div>
                 </td>
 
-                <!-- Tel -->
+                <!-- Téléphone -->
                 <td class="px-3 py-2">
                   <div class="flex items-center gap-2">
                     <i class="bi bi-telephone-fill text-slate-400"></i>
@@ -223,20 +231,24 @@ type Page<T> = {
                   </div>
                 </td>
 
-                <!-- Specialite -->
+                <!-- Specialité -->
                 <td class="px-3 py-2">
-                  <span class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold border bg-amber-50 border-amber-200 text-amber-800 whitespace-nowrap">
+                  <span
+                    class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold border bg-amber-50 border-amber-200 text-amber-800 whitespace-nowrap"
+                  >
                     <i class="bi bi-journal-text"></i>
                     <span class="truncate max-w-[180px]">{{ u.specialite || '—' }}</span>
                   </span>
                 </td>
 
-                <!-- Roles -->
+                <!-- Rôles -->
                 <td class="px-3 py-2">
                   <div class="flex flex-wrap gap-1.5">
-                    <span *ngFor="let r of rolesOf(u)"
-                          class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold border whitespace-nowrap"
-                          [ngClass]="roleBadgeClass(r)">
+                    <span
+                      *ngFor="let r of rolesOf(u)"
+                      class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold border whitespace-nowrap"
+                      [ngClass]="roleBadgeClass(r)"
+                    >
                       <i class="bi text-[10px]" [ngClass]="roleIcon(r)"></i>
                       {{ r }}
                     </span>
@@ -246,9 +258,12 @@ type Page<T> = {
 
                 <!-- Statut -->
                 <td class="px-3 py-2">
-                  <span class="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-bold border whitespace-nowrap"
-                        [ngClass]="u.active ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
-                                           : 'bg-rose-50 border-rose-200 text-rose-700'">
+                  <span
+                    class="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-bold border whitespace-nowrap"
+                    [ngClass]="u.active
+                      ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
+                      : 'bg-rose-50 border-rose-200 text-rose-700'"
+                  >
                     <i class="bi" [ngClass]="u.active ? 'bi-person-check-fill' : 'bi-person-x-fill'"></i>
                     {{ u.active ? 'Actif' : 'Inactif' }}
                   </span>
@@ -257,39 +272,44 @@ type Page<T> = {
                 <!-- Actions -->
                 <td class="px-3 py-2 text-right" (click)="$event.stopPropagation()">
                   <div class="inline-flex gap-2">
-
-                    <a [routerLink]="['/admin/users', u.id]"
-                       class="w-9 h-9 inline-flex items-center justify-center rounded-2xl border bg-white hover:bg-slate-100 transition"
-                       title="Détails"
-                       (click)="$event.stopPropagation()">
+                    <a
+                      [routerLink]="['/admin/users', u.id]"
+                      class="w-9 h-9 inline-flex items-center justify-center rounded-2xl border bg-white hover:bg-slate-100 transition"
+                      title="Détails"
+                      (click)="$event.stopPropagation()"
+                    >
                       <i class="bi bi-eye-fill"></i>
                     </a>
 
-                    <button type="button"
-                            (click)="goEdit(u, $event)"
-                            class="w-9 h-9 inline-flex items-center justify-center rounded-2xl bg-blue-600 text-white hover:bg-blue-700 transition shadow-sm"
-                            title="Modifier">
+                    <button
+                      type="button"
+                      (click)="goEdit(u, $event)"
+                      class="w-9 h-9 inline-flex items-center justify-center rounded-2xl bg-blue-600 text-white hover:bg-blue-700 transition shadow-sm"
+                      title="Modifier"
+                    >
                       <i class="bi bi-pencil-square"></i>
                     </button>
 
-                    <button type="button"
-                            (click)="toggleBan(u); $event.stopPropagation()"
-                            class="w-9 h-9 inline-flex items-center justify-center rounded-2xl text-white transition shadow-sm"
-                            [ngClass]="u.banned ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-slate-700 hover:bg-slate-800'"
-                            [title]="u.banned ? 'Unban' : 'Ban'">
+                    <button
+                      type="button"
+                      (click)="toggleBan(u); $event.stopPropagation()"
+                      class="w-9 h-9 inline-flex items-center justify-center rounded-2xl text-white transition shadow-sm"
+                      [ngClass]="u.banned ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-slate-700 hover:bg-slate-800'"
+                      [title]="u.banned ? 'Unban' : 'Ban'"
+                    >
                       <i class="bi" [ngClass]="u.banned ? 'bi-unlock-fill' : 'bi-lock-fill'"></i>
                     </button>
 
-                    <button type="button"
-                            (click)="remove(u); $event.stopPropagation()"
-                            class="w-9 h-9 inline-flex items-center justify-center rounded-2xl bg-rose-600 text-white hover:bg-rose-700 transition shadow-sm"
-                            title="Supprimer">
+                    <button
+                      type="button"
+                      (click)="remove(u); $event.stopPropagation()"
+                      class="w-9 h-9 inline-flex items-center justify-center rounded-2xl bg-rose-600 text-white hover:bg-rose-700 transition shadow-sm"
+                      title="Supprimer"
+                    >
                       <i class="bi bi-trash-fill"></i>
                     </button>
-
                   </div>
                 </td>
-
               </tr>
 
               <tr *ngIf="users.length === 0">
@@ -298,7 +318,6 @@ type Page<T> = {
                 </td>
               </tr>
             </tbody>
-
           </table>
         </div>
 
@@ -309,29 +328,35 @@ type Page<T> = {
           </div>
 
           <div class="flex items-center gap-2">
-            <select [(ngModel)]="size" (ngModelChange)="page=0; reload()"
-                    class="h-9 rounded-xl border border-slate-200 bg-white px-3 text-xs outline-none
-                           focus:ring-4 focus:ring-blue-100 focus:border-blue-400 transition">
+            <select
+              [(ngModel)]="size"
+              (ngModelChange)="page=0; reload()"
+              class="h-9 rounded-xl border border-slate-200 bg-white px-3 text-xs outline-none
+                     focus:ring-4 focus:ring-blue-100 focus:border-blue-400 transition"
+            >
               <option [ngValue]="5">5</option>
               <option [ngValue]="10">10</option>
               <option [ngValue]="15">15</option>
               <option [ngValue]="20">20</option>
             </select>
 
-            <button (click)="prev()" [disabled]="page===0"
-                    class="h-9 inline-flex items-center gap-1 rounded-xl border bg-white px-3 text-xs
-                           disabled:opacity-50 hover:bg-slate-100 transition">
+            <button
+              (click)="prev()"
+              [disabled]="page === 0"
+              class="h-9 inline-flex items-center gap-1 rounded-xl border bg-white px-3 text-xs disabled:opacity-50 hover:bg-slate-100 transition"
+            >
               <i class="bi bi-chevron-left"></i> Précédent
             </button>
 
-            <button (click)="next()" [disabled]="page >= totalPages-1"
-                    class="h-9 inline-flex items-center gap-1 rounded-xl border bg-white px-3 text-xs
-                           disabled:opacity-50 hover:bg-slate-100 transition">
+            <button
+              (click)="next()"
+              [disabled]="page >= totalPages - 1"
+              class="h-9 inline-flex items-center gap-1 rounded-xl border bg-white px-3 text-xs disabled:opacity-50 hover:bg-slate-100 transition"
+            >
               Suivant <i class="bi bi-chevron-right"></i>
             </button>
           </div>
         </div>
-
       </div>
 
       <style>
@@ -340,9 +365,7 @@ type Page<T> = {
         .table-x-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
         .table-x-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
       </style>
-
     </div>
-  </app-layout>
   `
 })
 export class AdminUsersComponent implements OnInit {
@@ -362,13 +385,16 @@ export class AdminUsersComponent implements OnInit {
 
   private searchTimer: any = null;
 
-  constructor(private http: HttpClient, private router: Router) {}
+  constructor(
+    private http: HttpClient,
+    private router: Router
+  ) {}
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.reload();
   }
 
-  onSearchChange() {
+  onSearchChange(): void {
     clearTimeout(this.searchTimer);
     this.searchTimer = setTimeout(() => {
       this.page = 0;
@@ -376,10 +402,13 @@ export class AdminUsersComponent implements OnInit {
     }, 250);
   }
 
-  reload() {
+  reload(): void {
     this.error = '';
 
-    let params = new HttpParams().set('page', this.page).set('size', this.size);
+    let params = new HttpParams()
+      .set('page', this.page)
+      .set('size', this.size);
+
     if (this.q.trim()) params = params.set('q', this.q.trim());
     if (this.roleFilter) params = params.set('role', this.roleFilter);
     if (this.active !== null) params = params.set('active', this.active);
@@ -420,13 +449,27 @@ export class AdminUsersComponent implements OnInit {
     };
   }
 
-  prev() { if (this.page > 0) { this.page--; this.reload(); } }
-  next() { if (this.page < this.totalPages - 1) { this.page++; this.reload(); } }
+  prev(): void {
+    if (this.page > 0) {
+      this.page--;
+      this.reload();
+    }
+  }
+
+  next(): void {
+    if (this.page < this.totalPages - 1) {
+      this.page++;
+      this.reload();
+    }
+  }
 
   rolesOf(u: AdminUserDto): RoleType[] {
     const fromRoles = Array.isArray(u.roles) ? u.roles : [];
     const fromRole = u.role ? [u.role] : [];
-    const raw = [...fromRoles, ...fromRole].map(x => (x ?? '').toString().trim()).filter(Boolean);
+    const raw = [...fromRoles, ...fromRole]
+      .map(x => (x ?? '').toString().trim())
+      .filter(Boolean);
+
     const cleaned = raw.filter(r => this.ALL_ROLES.includes(r as RoleType)) as RoleType[];
     return Array.from(new Set(cleaned));
   }
@@ -435,31 +478,39 @@ export class AdminUsersComponent implements OnInit {
     return this.rolesOf(u).includes(r);
   }
 
-  toggleBan(u: AdminUserDto) {
+  toggleBan(u: AdminUserDto): void {
     this.error = '';
+
     const url = u.banned
       ? `${environment.apiUrl}/admin/users/${u.id}/unban`
       : `${environment.apiUrl}/admin/users/${u.id}/ban`;
 
     this.http.patch<any>(url, null).subscribe({
-      next: (dto) => { u.banned = !!dto?.banned; },
-      error: (e) => (this.error = e?.error?.message || 'Erreur ban/unban')
+      next: (dto) => {
+        u.banned = !!dto?.banned;
+      },
+      error: (e) => {
+        this.error = e?.error?.message || 'Erreur ban/unban';
+      }
     });
   }
 
-  remove(u: AdminUserDto) {
+  remove(u: AdminUserDto): void {
     if (!confirm(`Supprimer ${u.email} ?`)) return;
+
     this.error = '';
     this.http.delete(`${environment.apiUrl}/admin/users/${u.id}`).subscribe({
       next: () => {
         if (this.users.length === 1 && this.page > 0) this.page--;
         this.reload();
       },
-      error: (e) => (this.error = e?.error?.message || 'Erreur suppression')
+      error: (e) => {
+        this.error = e?.error?.message || 'Erreur suppression';
+      }
     });
   }
 
-  sexBadge(sexe: any) {
+  sexBadge(sexe: any): string {
     const s = (sexe ?? '').toString().toUpperCase();
     if (s === 'HOMME') return 'bg-sky-50 border-sky-200 text-sky-700';
     if (s === 'FEMME') return 'bg-pink-50 border-pink-200 text-pink-700';
@@ -468,37 +519,51 @@ export class AdminUsersComponent implements OnInit {
   }
 
   hasPhoto(u: AdminUserDto): boolean {
-    return ((u.photoUrl ?? '').toString().trim().length > 0);
+    return (u.photoUrl ?? '').toString().trim().length > 0;
   }
 
   resolvePhoto(u: AdminUserDto): string {
     const v = (u.photoUrl ?? '').toString().trim();
     if (!v) return '';
-    if (v.startsWith('/uploads/')) return environment.apiUrl.replace('/api', '') + v;
+
+    if (v.startsWith('/uploads/')) {
+      return environment.apiUrl.replace('/api', '') + v;
+    }
+
     return v;
   }
 
-  roleBadgeClass(role: string) {
+  roleBadgeClass(role: string): string {
     switch (role) {
-      case 'ADMIN': return 'bg-indigo-50 border-indigo-200 text-indigo-700';
-      case 'AVOCAT': return 'bg-amber-50 border-amber-200 text-amber-700';
-      case 'ASSISTANTE_BUREAU': return 'bg-emerald-50 border-emerald-200 text-emerald-700';
-      case 'ASSISTANTE_TRIBUNAL': return 'bg-sky-50 border-sky-200 text-sky-700';
-      default: return 'bg-slate-50 border-slate-200 text-slate-700';
+      case 'ADMIN':
+        return 'bg-indigo-50 border-indigo-200 text-indigo-700';
+      case 'AVOCAT':
+        return 'bg-amber-50 border-amber-200 text-amber-700';
+      case 'ASSISTANTE_BUREAU':
+        return 'bg-emerald-50 border-emerald-200 text-emerald-700';
+      case 'ASSISTANTE_TRIBUNAL':
+        return 'bg-sky-50 border-sky-200 text-sky-700';
+      default:
+        return 'bg-slate-50 border-slate-200 text-slate-700';
     }
   }
 
-  roleIcon(role: string) {
+  roleIcon(role: string): string {
     switch (role) {
-      case 'ADMIN': return 'bi-shield-fill';
-      case 'AVOCAT': return 'bi-briefcase-fill';
-      case 'ASSISTANTE_BUREAU': return 'bi-headset';
-      case 'ASSISTANTE_TRIBUNAL': return 'bi-building';
-      default: return 'bi-person-badge-fill';
+      case 'ADMIN':
+        return 'bi-shield-fill';
+      case 'AVOCAT':
+        return 'bi-briefcase-fill';
+      case 'ASSISTANTE_BUREAU':
+        return 'bi-headset';
+      case 'ASSISTANTE_TRIBUNAL':
+        return 'bi-building';
+      default:
+        return 'bi-person-badge-fill';
     }
   }
 
-  goEdit(u: AdminUserDto, ev?: Event) {
+  goEdit(u: AdminUserDto, ev?: Event): void {
     ev?.preventDefault();
     ev?.stopPropagation();
     this.router.navigate(['/admin/users', u.id, 'edit']);

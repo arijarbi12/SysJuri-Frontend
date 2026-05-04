@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # SysJuri - Système de Gestion Juridique
 
 ## 📋 Description
@@ -248,3 +249,6 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+=======
+# SysJuri-Frontend
+>>>>>>> 2e248c5ac819cb59b814cc6630df8333eb211787

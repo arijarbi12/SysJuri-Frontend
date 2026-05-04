@@ -3,8 +3,6 @@ import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { ActivatedRoute, Router } from '@angular/router';
-
-import { LayoutComponent } from '../../components/layout.component';
 import { environment } from '../../../environments/environment';
 
 type RoleType = 'ADMIN' | 'AVOCAT' | 'ASSISTANTE_BUREAU' | 'ASSISTANTE_TRIBUNAL';
@@ -18,7 +16,6 @@ type UserDto = {
   roles: RoleType[];
   active: boolean;
   banned: boolean;
-
   photoUrl?: string | null;
   tel?: string | null;
   cin?: string | null;
@@ -29,13 +26,11 @@ type UserDto = {
 
 @Component({
   standalone: true,
-  imports: [CommonModule, FormsModule, LayoutComponent],
+  imports: [CommonModule, FormsModule],
   selector: 'app-admin-user-edit',
   template: `
-  <app-layout>
     <div class="max-w-5xl mx-auto space-y-4">
 
-      <!-- Title -->
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-2xl bg-blue-600 text-white flex items-center justify-center shadow-sm">
           <i class="bi bi-pencil-square text-lg"></i>
@@ -45,7 +40,6 @@ type UserDto = {
         </div>
       </div>
 
-      <!-- Alerts -->
       <div *ngIf="error" class="rounded-2xl border border-red-200 bg-red-50 text-red-700 px-4 py-3 text-sm">
         <i class="bi bi-exclamation-triangle-fill mr-2"></i>{{ error }}
       </div>
@@ -57,7 +51,6 @@ type UserDto = {
       <form *ngIf="model as m" #f="ngForm" (ngSubmit)="save(f)"
             class="bg-white rounded-2xl border border-slate-100 shadow-sm p-6 md:p-8 space-y-6">
 
-        <!-- Photo -->
         <div class="rounded-2xl border border-slate-100 bg-slate-50/40 p-4">
           <div class="flex items-center gap-3 mb-3">
             <span class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center">
@@ -81,7 +74,6 @@ type UserDto = {
           </div>
         </div>
 
-        <!-- Nom / Prénom -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
@@ -102,7 +94,6 @@ type UserDto = {
           </div>
         </div>
 
-        <!-- Email (read only) -->
         <div>
           <label class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
             <i class="bi bi-envelope-fill text-emerald-600"></i> Email
@@ -111,7 +102,6 @@ type UserDto = {
             class="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600"/>
         </div>
 
-        <!-- ✅ Spécialité (select) / Ville -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
@@ -144,7 +134,6 @@ type UserDto = {
           </div>
         </div>
 
-        <!-- Sexe / Téléphone -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
@@ -170,7 +159,6 @@ type UserDto = {
           </div>
         </div>
 
-        <!-- CIN -->
         <div>
           <label class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
             <i class="bi bi-credit-card-2-front-fill text-slate-700"></i> CIN
@@ -183,7 +171,6 @@ type UserDto = {
           </p>
         </div>
 
-        <!-- Rôles -->
         <div class="rounded-2xl border border-slate-100 bg-slate-50/40 p-4">
           <div class="flex items-center gap-3 mb-3">
             <span class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center">
@@ -204,7 +191,6 @@ type UserDto = {
           </div>
         </div>
 
-        <!-- Active / Banned -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <label class="flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-4 py-3">
             <span class="font-bold text-slate-900 flex items-center gap-2">
@@ -221,7 +207,6 @@ type UserDto = {
           </label>
         </div>
 
-        <!-- Actions bottom -->
         <div class="pt-2 flex flex-col sm:flex-row gap-2 sm:justify-between">
           <button type="button" (click)="goBack()"
             class="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold hover:bg-slate-50">
@@ -238,7 +223,6 @@ type UserDto = {
       </form>
 
     </div>
-  </app-layout>
   `
 })
 export class AdminUserEditComponent implements OnInit {
@@ -260,16 +244,16 @@ export class AdminUserEditComponent implements OnInit {
     private router: Router
   ) {}
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.id = Number(this.route.snapshot.paramMap.get('id'));
     this.reload();
   }
 
-  goBack() {
+  goBack(): void {
     this.router.navigateByUrl('/admin/users');
   }
 
-  reload() {
+  reload(): void {
     this.error = '';
     this.success = false;
     this.photoFile = null;
@@ -297,7 +281,7 @@ export class AdminUserEditComponent implements OnInit {
     });
   }
 
-  onPhotoChange(ev: Event) {
+  onPhotoChange(ev: Event): void {
     const input = ev.target as HTMLInputElement | null;
     const file = input?.files?.[0] ?? null;
 
@@ -319,7 +303,7 @@ export class AdminUserEditComponent implements OnInit {
     this.photoPreview = URL.createObjectURL(file);
   }
 
-  hasPhoto(u: UserDto) {
+  hasPhoto(u: UserDto): boolean {
     return !!(u.photoUrl || '').trim();
   }
 
@@ -330,11 +314,11 @@ export class AdminUserEditComponent implements OnInit {
     return v;
   }
 
-  hasRole(r: RoleType) {
+  hasRole(r: RoleType): boolean {
     return (this.model?.roles || []).includes(r);
   }
 
-  toggleRole(r: RoleType, ev: Event) {
+  toggleRole(r: RoleType, ev: Event): void {
     if (!this.model) return;
 
     const checked = !!(ev.target as HTMLInputElement)?.checked;
@@ -347,7 +331,7 @@ export class AdminUserEditComponent implements OnInit {
     this.model.roles = Array.from(set);
   }
 
-  roleIcon(role: RoleType) {
+  roleIcon(role: RoleType): string {
     switch (role) {
       case 'ADMIN': return 'bi-shield-fill';
       case 'AVOCAT': return 'bi-briefcase-fill';
@@ -357,7 +341,7 @@ export class AdminUserEditComponent implements OnInit {
     }
   }
 
-  async save(f: NgForm) {
+  async save(f: NgForm): Promise<void> {
     this.error = '';
     this.success = false;
 
@@ -413,7 +397,7 @@ export class AdminUserEditComponent implements OnInit {
     }
   }
 
-  private blankToNull(v: any) {
+  private blankToNull(v: any): string | null {
     if (v === null || v === undefined) return null;
     const s = String(v).trim();
     return s.length ? s : null;

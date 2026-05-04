@@ -5,7 +5,6 @@ import { HttpClient } from '@angular/common/http';
 import { take } from 'rxjs/operators';
 
 import { environment } from '../../environments/environment';
-import { LayoutComponent } from '../components/layout.component';
 import { AuthService, MeDto } from '../services/auth.service';
 import { resolvePhotoUrl } from '../utils/photo.util';
 
@@ -14,14 +13,11 @@ type Tab = 'info' | 'password';
 @Component({
   standalone: true,
   selector: 'app-profile',
-  imports: [CommonModule, FormsModule, LayoutComponent],
+  imports: [CommonModule, FormsModule],
   template: `
-  <app-layout>
     <div class="max-w-5xl mx-auto space-y-6">
 
-      <!-- Header card -->
       <div class="bg-white rounded-3xl shadow-sm border border-slate-100 p-6 flex flex-col md:flex-row gap-6 md:items-center">
-        <!-- Avatar -->
         <div class="relative w-28 h-28 shrink-0">
           <img
             [src]="avatarUrl || fallbackAvatar"
@@ -30,7 +26,6 @@ type Tab = 'info' | 'password';
             alt="avatar"
           />
 
-          <!-- Overlay button like capture -->
           <button type="button"
             (click)="openFilePicker()"
             class="absolute left-1/2 -translate-x-1/2 bottom-1 px-3 py-1.5 rounded-full
@@ -41,7 +36,6 @@ type Tab = 'info' | 'password';
           <input #fileInput type="file" accept="image/*" class="hidden" (change)="onFileSelected($event)" />
         </div>
 
-        <!-- Infos -->
         <div class="min-w-0 flex-1">
           <div class="flex flex-wrap items-center gap-3">
             <h1 class="text-2xl font-extrabold text-slate-900 truncate">{{ me?.nom || '—' }}</h1>
@@ -59,9 +53,7 @@ type Tab = 'info' | 'password';
         </div>
       </div>
 
-      <!-- Tabs card -->
       <div class="bg-white rounded-3xl shadow-sm border border-slate-100">
-        <!-- tabs -->
         <div class="px-6 pt-5">
           <div class="flex gap-6 border-b">
             <button type="button"
@@ -80,9 +72,7 @@ type Tab = 'info' | 'password';
           </div>
         </div>
 
-        <!-- content -->
         <div class="p-6">
-          <!-- INFO -->
           <div *ngIf="tab==='info'" class="space-y-5">
             <div class="grid md:grid-cols-2 gap-4">
               <div>
@@ -93,40 +83,40 @@ type Tab = 'info' | 'password';
                   placeholder="Nom" />
               </div>
               <div>
-  <label class="text-xs font-bold text-slate-600">Prénom</label>
-  <input [(ngModel)]="prenom"
-    class="mt-1 w-full rounded-2xl border border-slate-200 px-4 py-3 text-sm outline-none
-           focus:ring-4 focus:ring-blue-100 focus:border-blue-400 transition"
-    placeholder="Prénom" />
-</div>
+                <label class="text-xs font-bold text-slate-600">Prénom</label>
+                <input [(ngModel)]="prenom"
+                  class="mt-1 w-full rounded-2xl border border-slate-200 px-4 py-3 text-sm outline-none
+                         focus:ring-4 focus:ring-blue-100 focus:border-blue-400 transition"
+                  placeholder="Prénom" />
+              </div>
 
-<div>
-  <label class="text-xs font-bold text-slate-600">Sexe</label>
-  <select [(ngModel)]="sexe"
-    class="mt-1 w-full rounded-2xl border border-slate-200 px-4 py-3 text-sm outline-none
-           focus:ring-4 focus:ring-blue-100 focus:border-blue-400 transition">
-    <option value="">—</option>
-    <option value="HOMME">HOMME</option>
-    <option value="FEMME">FEMME</option>
-    <option value="AUTRE">AUTRE</option>
-  </select>
-</div>
+              <div>
+                <label class="text-xs font-bold text-slate-600">Sexe</label>
+                <select [(ngModel)]="sexe"
+                  class="mt-1 w-full rounded-2xl border border-slate-200 px-4 py-3 text-sm outline-none
+                         focus:ring-4 focus:ring-blue-100 focus:border-blue-400 transition">
+                  <option value="">—</option>
+                  <option value="HOMME">HOMME</option>
+                  <option value="FEMME">FEMME</option>
+                  <option value="AUTRE">AUTRE</option>
+                </select>
+              </div>
 
-<div>
-  <label class="text-xs font-bold text-slate-600">Ville</label>
-  <input [(ngModel)]="ville"
-    class="mt-1 w-full rounded-2xl border border-slate-200 px-4 py-3 text-sm outline-none
-           focus:ring-4 focus:ring-blue-100 focus:border-blue-400 transition"
-    placeholder="Ville" />
-</div>
+              <div>
+                <label class="text-xs font-bold text-slate-600">Ville</label>
+                <input [(ngModel)]="ville"
+                  class="mt-1 w-full rounded-2xl border border-slate-200 px-4 py-3 text-sm outline-none
+                         focus:ring-4 focus:ring-blue-100 focus:border-blue-400 transition"
+                  placeholder="Ville" />
+              </div>
 
-<div>
-  <label class="text-xs font-bold text-slate-600">Spécialité</label>
-  <input [(ngModel)]="specialite"
-    class="mt-1 w-full rounded-2xl border border-slate-200 px-4 py-3 text-sm outline-none
-           focus:ring-4 focus:ring-blue-100 focus:border-blue-400 transition"
-    placeholder="Spécialité" />
-</div>
+              <div>
+                <label class="text-xs font-bold text-slate-600">Spécialité</label>
+                <input [(ngModel)]="specialite"
+                  class="mt-1 w-full rounded-2xl border border-slate-200 px-4 py-3 text-sm outline-none
+                         focus:ring-4 focus:ring-blue-100 focus:border-blue-400 transition"
+                  placeholder="Spécialité" />
+              </div>
 
               <div>
                 <label class="text-xs font-bold text-slate-600">Téléphone</label>
@@ -144,7 +134,6 @@ type Tab = 'info' | 'password';
                   placeholder="CIN" />
               </div>
 
-              <!-- tu peux ajouter "Prénom" si tu as ce champ en DB -->
               <div class="opacity-0 md:opacity-100"></div>
             </div>
 
@@ -160,7 +149,6 @@ type Tab = 'info' | 'password';
             </div>
           </div>
 
-          <!-- PASSWORD -->
           <div *ngIf="tab==='password'" class="space-y-5">
             <div class="grid gap-3 max-w-xl">
               <div>
@@ -199,7 +187,6 @@ type Tab = 'info' | 'password';
         </div>
       </div>
     </div>
-  </app-layout>
   `
 })
 export class ProfileComponent implements OnInit {
@@ -246,28 +233,27 @@ export class ProfileComponent implements OnInit {
     }
   }
 
-  private syncFromMe(m: MeDto | null) {
+  private syncFromMe(m: MeDto | null): void {
     this.nom = m?.nom ?? '';
-    this.prenom = m?.prenom ?? '';   
+    this.prenom = m?.prenom ?? '';
     this.tel = m?.tel ?? '';
     this.cin = m?.cin ?? '';
-    this.sexe = m?.sexe ?? '';             
-    this.ville = m?.ville ?? '';          
-    this.specialite = m?.specialite ?? '';  
+    this.sexe = m?.sexe ?? '';
+    this.ville = m?.ville ?? '';
+    this.specialite = m?.specialite ?? '';
     this.avatarUrl = resolvePhotoUrl(m?.photoUrl) || this.fallbackAvatar;
   }
 
-  openFilePicker() {
+  openFilePicker(): void {
     this.uploadError = '';
     this.fileInput?.nativeElement?.click();
   }
 
-  onFileSelected(ev: Event) {
+  onFileSelected(ev: Event): void {
     const input = ev.target as HTMLInputElement;
     const file = input.files?.[0];
     if (!file) return;
 
-    // validations
     if (!file.type.startsWith('image/')) {
       this.uploadError = 'Veuillez choisir une image.';
       return;
@@ -285,11 +271,9 @@ export class ProfileComponent implements OnInit {
 
     this.http.post<{ photoUrl: string }>(`${environment.apiUrl}/me/photo`, fd).subscribe({
       next: () => {
-        // recharge /me pour mettre à jour header + tout
         this.auth.fetchMe().pipe(take(1)).subscribe({
           next: () => {
             this.uploading = false;
-            // reset input (re-choisir même fichier possible)
             input.value = '';
           }
         });
@@ -301,18 +285,18 @@ export class ProfileComponent implements OnInit {
     });
   }
 
-  saveProfile() {
+  saveProfile(): void {
     this.error = '';
     this.ok = false;
 
     this.http.put(`${environment.apiUrl}/me`, {
       nom: this.nom,
-      prenom: this.prenom,  
+      prenom: this.prenom,
       tel: this.tel || null,
       cin: this.cin || null,
       sexe: this.sexe || null,
       ville: this.ville || null,
-      specialite: this.specialite || null,  
+      specialite: this.specialite || null,
     }).subscribe({
       next: () => {
         this.ok = true;
@@ -322,7 +306,7 @@ export class ProfileComponent implements OnInit {
     });
   }
 
-  changePassword() {
+  changePassword(): void {
     this.error = '';
     this.ok = false;
 

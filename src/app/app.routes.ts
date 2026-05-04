@@ -17,63 +17,104 @@ import { AdminAuditComponent } from './pages/admin/admin-audit.component';
 import { ForgotPasswordComponent } from './pages/forgot-password.component';
 import { ResetPasswordComponent } from './pages/reset-password.component';
 
+import { DossierListComponent } from './pages/dossier-list/dossier-list.component';
+import { DossierFormComponent } from './pages/dossier-list/dossier-form.component';
+import { DossierDetailComponent } from './pages/dossier-list/dossier-detail.component';
+import { LayoutComponent } from './components/layout.component';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent },
   { path: 'login', component: LoginComponent },
   { path: 'signup', component: SignupComponent },
-
   { path: 'forgot-password', component: ForgotPasswordComponent },
   { path: 'reset-password', component: ResetPasswordComponent },
-
-  { path: 'profile', component: ProfileComponent, canActivate: [authGuard] },
-  { path: 'dashboard', component: DashboardComponent, canActivate: [authGuard] },
   { path: 'forbidden', component: ForbiddenComponent },
 
-
-
- {
-  path: 'admin/users',
-  component: AdminUsersComponent,
-  pathMatch: 'full',
-  canActivate: [authGuard, roleGuard],
-  data: { roles: ['ADMIN'] }
-},
-{
-  path: 'admin/users/new',
-  component: AdminUserCreateComponent,
-  canActivate: [authGuard, roleGuard],
-  data: { roles: ['ADMIN'] }
-},
-
- {
-  path: 'admin/users/:id/edit',
-  loadComponent: () =>
-    import('./pages/admin/admin-user-edit.component')
-      .then(m => m.AdminUserEditComponent),
-  canActivate: [authGuard, roleGuard],
-  data: { roles: ['ADMIN'] }
-},
-{
-  path: 'admin/users/:id',
-  loadComponent: () =>
-    import('./pages/admin/admin-user-details.component')
-      .then(m => m.AdminUserDetailsComponent),
-  canActivate: [authGuard, roleGuard],
-  data: { roles: ['ADMIN'] }
-},
   {
-    path: 'admin/maintenance',
-    component: AdminMaintenanceComponent,
-    canActivate: [authGuard, roleGuard],
-    data: { roles: ['ADMIN'] }
-  },
-  {
-    path: 'admin/audit',
-    component: AdminAuditComponent,
-    canActivate: [authGuard, roleGuard],
-    data: { roles: ['ADMIN'] }
+    path: '',
+    component: LayoutComponent,
+    canActivate: [authGuard],
+    children: [
+      { path: 'dashboard', component: DashboardComponent },
+      { path: 'profile', component: ProfileComponent },
+
+      {
+        path: 'admin/users',
+        component: AdminUsersComponent,
+        canActivate: [roleGuard],
+        data: { roles: ['ADMIN'] }
+      },
+      {
+        path: 'admin/users/new',
+        component: AdminUserCreateComponent,
+        canActivate: [roleGuard],
+        data: { roles: ['ADMIN'] }
+      },
+      {
+        path: 'admin/users/:id/edit',
+        loadComponent: () =>
+          import('./pages/admin/admin-user-edit.component').then(m => m.AdminUserEditComponent),
+        canActivate: [roleGuard],
+        data: { roles: ['ADMIN'] }
+      },
+      {
+        path: 'admin/users/:id',
+        loadComponent: () =>
+          import('./pages/admin/admin-user-details.component').then(m => m.AdminUserDetailsComponent),
+        canActivate: [roleGuard],
+        data: { roles: ['ADMIN'] }
+      },
+      {
+        path: 'admin/maintenance',
+        component: AdminMaintenanceComponent,
+        canActivate: [roleGuard],
+        data: { roles: ['ADMIN'] }
+      },
+      {
+        path: 'admin/audit',
+        component: AdminAuditComponent,
+        canActivate: [roleGuard],
+        data: { roles: ['ADMIN'] }
+      },
+
+      { path: 'dossiers', component: DossierListComponent },
+      { path: 'dossiers/new', component: DossierFormComponent },
+      { path: 'dossiers/:id/edit', component: DossierFormComponent },
+      { path: 'dossiers/:id', component: DossierDetailComponent },
+
+      {
+        path: 'task-dashboard',
+        loadComponent: () =>
+          import('./pages/Agenda/task-dashboard-page.component').then(m => m.TaskDashboardPageComponent)
+      },
+      {
+        path: 'agenda',
+        loadComponent: () =>
+          import('./pages/Agenda/agenda-page.component').then(m => m.AgendaPageComponent)
+      },
+      {
+        path: 'deadlines',
+        loadComponent: () =>
+          import('./pages/Agenda/deadline-page.component').then(m => m.DeadlinePageComponent)
+      },
+
+      {
+        path: 'tasks',
+        loadComponent: () =>
+          import('./pages/task-management-page.component').then(m => m.TaskManagementPageComponent)
+      },
+      {
+        path: 'client-notifications',
+        loadComponent: () =>
+          import('./pages/client-notification-page.component').then(m => m.ClientNotificationPageComponent)
+      },
+      {
+        path: 'consultations',
+        loadComponent: () =>
+          import('./pages/consultation-page.component').then(m => m.ConsultationPageComponent)
+      }
+    ]
   },
 
-  { path: '**', redirectTo: '' }
+  { path: '**', redirectTo: 'dashboard' }
 ];

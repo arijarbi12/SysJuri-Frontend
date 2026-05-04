@@ -6,7 +6,7 @@ import { AuthService } from './services/auth.service';
   standalone: true,
   selector: 'app-root',
   imports: [RouterOutlet],
-  template: `<router-outlet />`
+  template: `<router-outlet></router-outlet>`
 })
 export class AppComponent implements OnInit {
   private auth = inject(AuthService);

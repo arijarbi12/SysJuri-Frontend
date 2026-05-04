@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
-import { LayoutComponent } from '../../components/layout.component';
 import { environment } from '../../../environments/environment';
 
 type RoleType = 'ADMIN' | 'AVOCAT' | 'ASSISTANTE_BUREAU' | 'ASSISTANTE_TRIBUNAL';
@@ -11,12 +10,10 @@ type RoleType = 'ADMIN' | 'AVOCAT' | 'ASSISTANTE_BUREAU' | 'ASSISTANTE_TRIBUNAL'
 @Component({
   standalone: true,
   selector: 'app-admin-user-create',
-  imports: [CommonModule, ReactiveFormsModule, LayoutComponent],
+  imports: [CommonModule, ReactiveFormsModule],
   template: `
-  <app-layout>
     <div class="max-w-5xl mx-auto">
 
-      <!-- Title (compact) -->
       <div class="mb-4">
         <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight text-slate-900">
           Ajouter utilisateur
@@ -26,10 +23,8 @@ type RoleType = 'ADMIN' | 'AVOCAT' | 'ASSISTANTE_BUREAU' | 'ASSISTANTE_TRIBUNAL'
         </p>
       </div>
 
-      <!-- Card -->
       <div class="bg-white border border-slate-200 rounded-3xl shadow-[0_10px_30px_rgba(15,23,42,0.08)] overflow-hidden">
 
-        <!-- Header (smaller height) -->
         <div class="px-5 py-4 bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 text-white">
           <div class="flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
@@ -42,7 +37,6 @@ type RoleType = 'ADMIN' | 'AVOCAT' | 'ASSISTANTE_BUREAU' | 'ASSISTANTE_TRIBUNAL'
               </div>
             </div>
 
-            <!-- purely decorative pills (optional) -->
             <div class="hidden md:flex items-center gap-2 text-[11px] font-semibold">
               <span class="px-2.5 py-1 rounded-full bg-white/15 border border-white/20">
                 <i class="bi bi-shield-check me-1"></i> Sécurisé
@@ -56,10 +50,8 @@ type RoleType = 'ADMIN' | 'AVOCAT' | 'ASSISTANTE_BUREAU' | 'ASSISTANTE_TRIBUNAL'
 
         <form class="p-5 md:p-6" [formGroup]="form" (ngSubmit)="create()">
 
-          <!-- Upload row (compact) -->
           <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div class="flex items-center gap-3">
-              <!-- smaller avatar -->
               <div class="relative shrink-0">
                 <div class="w-14 h-14 rounded-2xl border border-slate-200 bg-slate-50 overflow-hidden flex items-center justify-center">
                   <img *ngIf="previewUrl; else empty"
@@ -112,10 +104,8 @@ type RoleType = 'ADMIN' | 'AVOCAT' | 'ASSISTANTE_BUREAU' | 'ASSISTANTE_TRIBUNAL'
 
           <div class="my-5 border-t border-slate-200"></div>
 
-          <!-- Fields (more compact padding + text) -->
           <div class="grid md:grid-cols-2 gap-4">
 
-            <!-- Nom -->
             <div>
               <label class="text-xs font-extrabold text-slate-800">Nom</label>
               <div class="mt-1.5 relative">
@@ -136,7 +126,6 @@ type RoleType = 'ADMIN' | 'AVOCAT' | 'ASSISTANTE_BUREAU' | 'ASSISTANTE_TRIBUNAL'
               </p>
             </div>
 
-            <!-- Email -->
             <div>
               <label class="text-xs font-extrabold text-slate-800">Email</label>
               <div class="mt-1.5 relative">
@@ -157,7 +146,6 @@ type RoleType = 'ADMIN' | 'AVOCAT' | 'ASSISTANTE_BUREAU' | 'ASSISTANTE_TRIBUNAL'
               </p>
             </div>
 
-            <!-- Password -->
             <div>
               <label class="text-xs font-extrabold text-slate-800">Mot de passe</label>
               <div class="mt-1.5 relative">
@@ -179,7 +167,6 @@ type RoleType = 'ADMIN' | 'AVOCAT' | 'ASSISTANTE_BUREAU' | 'ASSISTANTE_TRIBUNAL'
               </p>
             </div>
 
-            <!-- Role -->
             <div>
               <label class="text-xs font-extrabold text-slate-800">Rôle</label>
               <div class="mt-1.5 relative">
@@ -207,7 +194,6 @@ type RoleType = 'ADMIN' | 'AVOCAT' | 'ASSISTANTE_BUREAU' | 'ASSISTANTE_TRIBUNAL'
             </div>
           </div>
 
-          <!-- Alerts (compact) -->
           <div *ngIf="error" class="mt-4 rounded-2xl border border-red-200 bg-red-50 p-3 text-red-700 flex items-start gap-3">
             <i class="bi bi-exclamation-octagon-fill text-red-500 text-lg mt-0.5"></i>
             <div>
@@ -224,7 +210,6 @@ type RoleType = 'ADMIN' | 'AVOCAT' | 'ASSISTANTE_BUREAU' | 'ASSISTANTE_TRIBUNAL'
             </div>
           </div>
 
-          <!-- Actions (only one Annuler) -->
           <div class="mt-5 flex flex-col sm:flex-row gap-2">
             <button type="submit"
               class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-2xl
@@ -244,7 +229,6 @@ type RoleType = 'ADMIN' | 'AVOCAT' | 'ASSISTANTE_BUREAU' | 'ASSISTANTE_TRIBUNAL'
         </form>
       </div>
     </div>
-  </app-layout>
   `
 })
 export class AdminUserCreateComponent {
@@ -259,7 +243,6 @@ export class AdminUserCreateComponent {
   file: File | null = null;
   previewUrl: string | null = null;
 
-  // ✅ no TS2729 (fb already initialized)
   form = this.fb.group({
     nom: ['', [Validators.required, Validators.minLength(2)]],
     email: ['', [Validators.required, Validators.email]],
@@ -267,20 +250,19 @@ export class AdminUserCreateComponent {
     role: ['', [Validators.required]]
   });
 
-  showErr(name: 'nom' | 'email' | 'password' | 'role') {
+  showErr(name: 'nom' | 'email' | 'password' | 'role'): boolean {
     const c = this.form.get(name);
     return this.submitted && !!c && c.invalid;
   }
 
-  // photo validation (only if photo chosen)
   get photoInvalid(): boolean {
     if (!this.file) return false;
     const okType = this.file.type.startsWith('image/');
-    const okSize = this.file.size <= 5 * 1024 * 1024; // 5MB
+    const okSize = this.file.size <= 5 * 1024 * 1024;
     return !(okType && okSize);
   }
 
-  onFile(ev: Event) {
+  onFile(ev: Event): void {
     const input = ev.target as HTMLInputElement;
     const f = input.files?.[0] || null;
 
@@ -298,21 +280,20 @@ export class AdminUserCreateComponent {
     }
   }
 
-  removePhoto() {
+  removePhoto(): void {
     this.file = null;
     this.previewUrl = null;
   }
 
-  cancel() {
+  cancel(): void {
     this.router.navigateByUrl('/admin/users');
   }
 
-  create() {
+  create(): void {
     this.submitted = true;
     this.error = '';
     this.ok = false;
 
-    // show validation only after click
     if (this.form.invalid || this.photoInvalid) {
       this.form.markAllAsTouched();
       return;
